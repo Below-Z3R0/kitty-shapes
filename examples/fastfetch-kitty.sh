@@ -18,6 +18,11 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config.jsonc"
 config_min="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config-min.jsonc"
 config_micro="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config-micro.jsonc"
 shapes_bin="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/kitty-shapes"
+# El paquete de la distro lo deja en /usr/bin (no hay copia en el config):
+# si no hay copia local, se usa el del PATH.
+if [ ! -x "$shapes_bin" ]; then
+  shapes_bin="$(command -v kitty-shapes 2>/dev/null || true)"
+fi
 shapes_list="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/emblem-shapes.txt"
 fallback_emblem="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/emblem/current.png"
 cache_dir="${XDG_RUNTIME_DIR:-/tmp}/fastfetch-cache"
