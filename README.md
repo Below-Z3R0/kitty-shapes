@@ -227,7 +227,7 @@ sigue mostrando una silueta distinta sin pagar el costo.
 El greeting se adapta al tamaño: imagen al lado del texto completo, imagen
 arriba, imagen al lado del texto compacto, solo texto, o nada. Elige la mejor
 que entre en cada ventana. Y solo se redibuja durante los primeros segundos
-(`FASTFETCH_RERENDER_GRACE`, 15 por defecto): después se apaga y no toca más la
+(`FASTFETCH_RERENDER_GRACE`, 5 por defecto): después se apaga y no toca más la
 pantalla.
 
 El recorrido completo está en [`docs/FLUJO.md`](docs/FLUJO.md) y los números en

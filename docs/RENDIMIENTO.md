@@ -80,7 +80,7 @@ una vez por cambio de avatar. De esos 145 ms, ~90 son importar el binding de
 ## 4. Coste del watcher
 
 El watcher **se apaga solo** cuando termina la ventana de gracia
-(`FASTFETCH_RERENDER_GRACE`, 15 s por defecto):
+(`FASTFETCH_RERENDER_GRACE`, 5 s por defecto):
 
 ```
 0-15 s:   1 consulta de tamaño cada 0,8 s (1 fork de stty ≈ 0,3 % de un core)

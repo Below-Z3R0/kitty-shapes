@@ -25,8 +25,8 @@ cached_emblem="$cache_dir/emblem.png"
 cached_stamp="$cache_dir/stamp"
 logo_gap=4                              # aire entre imagen y keys
 logo_min=4                              # ancho mínimo útil para la imagen
-grace=${FASTFETCH_RERENDER_GRACE:-15}   # segundos en que se permite redibujar
-case "$grace" in ''|*[!0-9]*) grace=15 ;; esac   # basura → default
+grace=${FASTFETCH_RERENDER_GRACE:-5}    # segundos en que se permite redibujar
+case "$grace" in ''|*[!0-9]*) grace=5 ;; esac    # basura → default
 # compatibilidad con la variable vieja: FASTFETCH_RERENDER=0 lo desactiva
 [ "${FASTFETCH_RERENDER:-1}" = "0" ] && grace=0
 
@@ -359,7 +359,7 @@ if [ "${1:-}" = "--watch" ]; then
   trap limpiar_lock EXIT
   trap 'exit 0' TERM INT HUP
 
-  ticks=$(( ${grace:-15} * 10 / 8 ))
+  ticks=$(( ${grace:-5} * 10 / 8 ))
   last_cols=$TERM_COLS
   while [ "$ticks" -gt 0 ]; do
     ticks=$(( ticks - 1 ))
